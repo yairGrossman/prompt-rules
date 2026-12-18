@@ -1,9 +1,9 @@
 # prompt-rules
 
 A strict engineering mode for [Claude Code](https://code.claude.com/docs), shipped as a skill.
-Type `/prompt-rules` once and every following response is bound by seven gates: clarify
-before coding, fit the existing architecture, reuse before writing, and **never answer from
-memory** — every technical claim must trace to a source that actually covers your case.
+Type `/prompt-rules` once and every following response is bound by eight gates: clarify
+before coding, fit the existing architecture, reuse before writing, comment what the code
+does instead of defending it, and **never answer from memory** — every technical claim must trace to a source that actually covers your case.
 
 ## Why
 
@@ -28,8 +28,9 @@ Gates run in order. A failed gate stops the work; it never downgrades into a gue
 | **4 — SOLID** | SRP, OCP, LSP, ISP, DIP applied concretely — each choice names the concrete change it protects against. |
 | **5 — Design patterns, if needed** | A named pattern only for a present, visible problem. State the pattern, the problem it solves here, and what breaks without it. |
 | **6 — YAGNI** | Simplest thing that meets the stated requirement. On tie, YAGNI outranks Gate 5. |
+| **7 — Comments** | Comments say what the code does. No "chose X over Y", no defending the approach, no change history. Rationale goes in the close-out or commit message. |
 | **Announce** | Short plain-language plan before executing. |
-| **Close-out** | Short report: what was done, sources relied on, what was reused, what could not be verified. |
+| **Close-out** | Short report: what was done, sources relied on, what was reused, what could not be verified, design decisions made. |
 
 ### What "invalid source" means
 

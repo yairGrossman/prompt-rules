@@ -118,6 +118,36 @@ direct code instead.
 Simplest thing that satisfies the stated requirement. No config knobs, hooks, layers,
 options, or generality nobody asked for. On tie, YAGNI outranks Gate 5.
 
+## Gate 7 — Comments
+
+A comment says what the code does. It never argues why this way beats another way.
+
+Allowed:
+- head of a function, class, or module: what it does, inputs, outputs, side effects,
+  errors — only what the signature and names do not already show
+- inline, only where the effect of a line is not obvious from the code: a hidden
+  constraint or hazard, stated as a plain fact (`// API returns 1-based index`)
+- a link to the spec, RFC, or issue the code follows
+
+FORBIDDEN:
+- decision narrative: "chose X over Y", "instead of", "rather than", "better than",
+  "faster than", "we use X because Y would..."
+- defending the code: "this is safe because", "this ensures", "the cleanest way",
+  "to avoid issues"
+- session history: "changed from", "now uses", "fixed", "updated", "new", "previously",
+  "as requested"
+- restating the code: `i += 1  # increment i`
+- text addressed to the reviewer or the user
+
+Rationale, rejected alternatives, and history go in the close-out report or the commit
+message — never in the code.
+
+Follow the comment style the Gate 1 map found. No comment needed → write none.
+Do not touch existing comments outside the change.
+
+Before finishing, re-read every comment added. Delete or rewrite any that compares,
+justifies, or narrates.
+
 ## Announce
 
 Before executing: short plain-language plan. What will be done, in what order, why.
@@ -131,5 +161,6 @@ After executing: short report.
 - sources relied on — list paths and URLs
 - what was reused from existing code (file + symbol)
 - what could NOT be verified, if anything
+- design decisions and rejected alternatives, if any (these never go in code comments)
 
 Keep it simple and short.
